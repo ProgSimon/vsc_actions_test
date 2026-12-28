@@ -11,6 +11,20 @@ on:
     - cron: '*/5 * * * *'
   
   workflow_dispatch:
+    inputs:
+      contractor_select:
+        description: 'Wybierz klienta:'
+        required: true
+        default: 'Contoso'
+        type: choice
+        options:
+          - Contoso
+          - Nwtraders
+          - Arcacorp
+      username:
+        description: 'Podaj swoje imię i nazwisko:'
+        required: true
+        type: string
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -47,3 +61,10 @@ jobs:
 
       - name: Sprawdzamy wersję Python po instalacji
         run: python3 -V
+
+      - name: Testujemy zmienne input
+        run: |
+          echo "Wybrałeś klienta: $KLIENT"
+          echo "Podane imię i nazwisko: ${{ inputs.username }}"
+        env:
+          KLIENT: ${{ inputs.contractor_select }}
