@@ -90,6 +90,7 @@ jobs:
       #     ls -lh "$NFT_DIR"
 
       - name: Tworzenie zmiennej z wersją jądra systemu operacyjnego
+        id: zmienna_jadro
         run: |
           JADRO=$(uname -a)
           echo "Jądro w systemie to $JADRO"
