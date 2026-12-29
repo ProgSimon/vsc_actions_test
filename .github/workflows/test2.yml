@@ -6,6 +6,8 @@ on:
 jobs:
   testy_warunku:
     runs-on: ubuntu-latest
+    outputs:
+      jadro: ${{ steps.jadro_kroku.outputs.KERNEL }}
     steps:
       - name: Wyświetl podstawowe informacje
         run: |
@@ -37,7 +39,7 @@ jobs:
       - name: Uruchom po sukcesie
         if: success()
         run: echo "Po sukcesie"
-        
+
   drugie_zadanie:
     runs-on: ubuntu-latest
     needs: testy_warunku
@@ -45,3 +47,8 @@ jobs:
     steps:
       - name: Drugie zadanie
         run: echo "Drugie zadanie wykonane"
+
+      - name: Wyświetl jądro z zadania testy_warunku
+        run: echo "Jądro w zadaniu testy_warunku to $JADRO_TESTY"
+        env:
+          JADRO_TESTY: ${{ needs.testy_warunku.outputs.jadro }}
