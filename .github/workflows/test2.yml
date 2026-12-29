@@ -20,6 +20,9 @@ jobs:
           KERNEL=$(uname -r)
           echo "KERNEL=$KERNEL" >> $GITHUB_OUTPUT
 
+      - name: Celowy błąd
+        run: exit 1
+
       - name: Wyświetl informację, jeśli jądro jest 6.x
         if: startsWith(steps.jadro_kroku.outputs.KERNEL, '6.')
         run: echo "Wykryto jądro 6.x - warunek został spełniony, i zadanie zostało wykonane!"
@@ -43,7 +46,7 @@ jobs:
   drugie_zadanie:
     runs-on: ubuntu-latest
     needs: testy_warunku
-    if: always()
+    if: failure()
     steps:
       - name: Drugie zadanie
         run: echo "Drugie zadanie wykonane"
