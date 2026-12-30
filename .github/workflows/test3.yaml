@@ -19,6 +19,8 @@ jobs:
       - name: Test sekretu środowiska
         run: echo "Sekret środowiska to ${{ secrets.PROD_SECRET }}"
 
+      - uses: actions/checkout@v7
+
       - name: Odszyfrowanie pliku
         run: |
           mkdir $HOME/secrets
