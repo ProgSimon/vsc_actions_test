@@ -26,7 +26,7 @@ jobs:
           HASLO_GPG: ${{ secrets.GPG1_PASSWORD }}
         run: |
           mkdir -p $HOME/secrets
-          gpg --quiet --batch --yes --decrypt --passphrase="$HASLO_GPG" --output $HOME/secrets/sekret.json sekret.json.gpg
+          gpg --quiet --batch --yes --decrypt --passphrase="$HASLO_GPG" --output $HOME/secrets/sekret.json secrets.json.gpg
 
       - name: Sprawdzenie pliku odszyfrowanego
         run: |
