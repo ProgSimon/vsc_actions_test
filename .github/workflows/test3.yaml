@@ -18,3 +18,11 @@ jobs:
 
       - name: Test sekretu środowiska
         run: echo "Sekret środowiska to ${{ secrets.PROD_SECRET }}"
+
+      - name: Odszyfrowanie pliku
+        run: |
+          mkdir $HOME/secrets
+          gpg --quiet --batch --yes --decrypt --passphrase="${{ secrets.GPG1_PASSWORD }}" --output $HOME/secrets/sekret.json secrets.json.gpg
+
+      - name: Podgląd pliku odszyfrowanego
+        run: cat $HOME/secrets/sekret.json
